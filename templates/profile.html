@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .profile-container {
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            width: 300px;
+            text-align: center;
+            padding: 20px;
+        }
+        .profile-photo {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+        }
+        .profile-info {
+            text-align: left;
+        }
+        .profile-info p {
+            margin: 5px 0;
+        }
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+        a button {
+            background-color: #1a73e8;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 0;
+            width: 100%;
+        }
+        a button:hover {
+            background-color: #0c50c1;
+        }
+    </style>
+</head>
+<body>
+    <div class="profile-container">
+        <img src="{{ url_for('static', filename='photo.jpg') }}" alt="Profile Photo" class="profile-photo">
+        <h2 id="name">{{ name }}</h2>
+        <div class="profile-info">
+            <p><strong>ID:</strong> <span id="id">{{ patient_id }}</span></p>
+            <p><strong>Age:</strong> <span id="age">{{ age }}</span></p>
+            <p><strong>Gender:</strong> <span id="gender">{{ gender }}</span></p>
+        </div>
+        <a href="{{ url_for('add_history', patient_id=patient_id) }}">
+            <button>Medical History Form</button>
+        </a>
+        <a href="{{ url_for('show_history', patient_id=patient_id) }}">
+            <button>More{{patient_id}}</button>
+        </a>
+    </div>
+</body>
+</html>

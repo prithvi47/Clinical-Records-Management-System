@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Add Record</title>
+    <script>
+        function showForm() {
+            var formType = document.getElementById("formType").value;
+            var forms = document.getElementsByClassName("recordForm");
+            for (var i = 0; i < forms.length; i++) {
+                forms[i].style.display = "none";
+            }
+            document.getElementById(formType).style.display = "block";
+        }
+    </script>
+    <link href="static/styles.css" rel="stylesheet" />
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <h1>USIM CLINICAL SYSTEM</h1>
+        </div>
+    </header>
+    <h1>Add Record</h1>
+    <form action="{{url_for('adder')}}" method="POST">
+        <h2>Patient Record</h2>
+        <label for="Name">Name:</label><br/>
+        <input id="Name" name="Name" type="text" /><br/>
+        <label for="DOB">Date of Birth:</label><br/>
+        <input id="DOB" name="DOB" type="date" /><br/>
+        <label for="Gender">Gender:</label><br/>
+        <input id="Gender" name="Gender" type="text" /><br/>
+        <label for="Age">Age:</label><br/>
+        <input id="Age" name="Age" type="text" /><br/>
+        <label for="BloodGroup">Blood Group:</label><br/>
+        <input id="BloodGroup" name="BloodGroup" type="text" /><br/>
+        <label for="Photo">Photo:</label><br/>
+        <input id="Photo" name="Photo" type="file" /><br/>
+        <label for="Contact">Contact:</label><br/>
+        <input id="Contact" name="Contact" type="text" /><br/>
+        <label for="EmergencyContact">Emergency Contact:</label><br/>
+        <input id="EmergencyContact" name="EmergencyContact" type="text" /><br/>
+        <label for="Address">Address:</label><br/>
+        <textarea id="Address" name="Address"></textarea><br/>
+        <label for="Disease">Disease:</label><br/>
+        <input id="DiseaseYes" name="Disease" type="radio" value="yes" />
+        <label for="DiseaseYes">Yes</label>
+        <input checked="" id="DiseaseNo" name="Disease" type="radio" value="no" />
+        <label for="DiseaseNo">No</label><br/>
+        <label for="Allergy">Allergy:</label><br/>
+        <input id="AllergyYes" name="Allergy" type="radio" value="yes" />
+        <label for="AllergyYes">Yes</label>
+        <input checked="" id="AllergyNo" name="Allergy" type="radio" value="no" />
+        <label for="AllergyNo">No</label><br/>
+        <label for="Surgery">Surgery:</label><br/>
+        <input id="SurgeryYes" name="Surgery" type="radio" value="yes" />
+        <label for="SurgeryYes">Yes</label>
+        <input checked="" id="SurgeryNo" name="Surgery" type="radio" value="no" />
+        <label for="SurgeryNo">No</label><br/>
+        <label for="Pregnancy">Pregnancy:</label><br/>
+        <input id="PregnancyYes" name="Pregnancy" type="radio" value="yes" />
+        <label for="PregnancyYes">Yes</label>
+        <input checked="" id="PregnancyNo" name="Pregnancy" type="radio" value="no" />
+        <label for="PregnancyNo">No</label><br/>
+        <input type="submit" value="Submit" />
+    </form>
+</body>
+
+</html>

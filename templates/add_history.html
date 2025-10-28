@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Add Record</title>
+    <script>
+        function showForm() {
+            var formType = document.getElementById("formType").value;
+            var forms = document.getElementsByClassName("recordForm");
+            for (var i = 0; i < forms.length; i++) {
+                forms[i].style.display = "none";
+            }
+            document.getElementById(formType).style.display = "block";
+        }
+    </script>
+    <link href="static/styles.css" rel="stylesheet" />
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <h1>USIM CLINICAL SYSTEM</h1>
+            <nav>
+                <ul>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#departments">Departments</a></li>
+                    <li><a href="#membership">Membership</a></li>
+                    <li><a href="#help">Help</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a class="btn" href="{{ url_for('login') }}">Sign In</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <h1>Add Record</h1>
+    <form action="{{ url_for('adder') }}" method="post">
+        <label for="formType">Select Record Type:</label><br />
+        <select id="formType" name="formType" onchange="showForm()">
+            <option value="">Select</option>
+            <option value="medicalProblemForm">Medical Problem Record</option>
+            <option value="dailyInputForm">Daily Inputs Record</option>
+            <option value="allergyForm">Allergy Record</option>
+            <option value="medicineForm">Medicine Record</option>
+            <option value="patientForm">Patient Record</option>
+            <option value="pregnancyForm">Pregnancy Record</option>
+            <option value="surgeryForm">Surgery Record</option>
+            <option value="vaccinationForm">Vaccination Record</option>
+        </select><br /><br />
+        <div class="recordForm" id="medicalProblemForm" style="display:none;">
+            <h2>Disease Record</h2>
+            <label for="DiseaseID">Disease ID:</label><br />
+            <input id="DiseaseID" name="DiseaseID" type="number" /><br />
+            <label for="DiseaseName">Disease Name:</label><br />
+            <input id="DiseaseName" name="DiseaseName" type="text" /><br />
+            <label for="Status">Status:</label><br />
+            <input id="Status" name="Status" type="text" /><br />
+            <label for="Date">Date:</label><br />
+            <input id="Date" name="Date" type="date" /><br />
+        </div>
+        <div class="recordForm" id="dailyInputForm" style="display:none;">
+            <h2>Daily Inputs Record</h2>
+            <label for="Date">Date:</label><br />
+            <input id="Date" name="Date" type="date" /><br />
+            <label for="SugarLevelBeforeFood">Sugar Level Before Food:</label><br />
+            <input id="SugarLevelBeforeFood" name="SugarLevelBeforeFood" step="0.01" type="number" /><br />
+            <label for="SugarLevelAfterFood">Sugar Level After Food:</label><br />
+            <input id="SugarLevelAfterFood" name="SugarLevelAfterFood" step="0.01" type="number" /><br />
+            <label for="BP">BP:</label><br />
+            <input id="BP" name="BP" type="text" /><br />
+            <label for="OxygenSaturation">Oxygen Saturation:</label><br />
+            <input id="OxygenSaturation" name="OxygenSaturation" step="0.01" type="number" /><br />
+            <label for="HeartRate">Heart Rate:</label><br />
+            <input id="HeartRate" name="HeartRate" type="number" /><br />
+        </div>
+        <div class="recordForm" id="allergyForm" style="display:none;">
+            <h2>Allergy Record</h2>
+            <label for="AllergyName">Allergy Name:</label><br />
+            <input id="AllergyName" name="AllergyName" type="text" /><br />
+            <label for="AllergyArea">Allergy Area:</label><br />
+            <input id="AllergyArea" name="AllergyArea" type="text" /><br />
+            <label for="AllergyEffect">Allergy Effect:</label><br />
+            <textarea id="AllergyEffect" name="AllergyEffect"></textarea><br />
+            <label for="AllergyType">Allergy Type:</label><br />
+            <select id="AllergyType" name="AllergyType">
+                <option value="food">Food</option>
+                <option value="drug">Drug</option>
+            </select><br />
+        </div>
+        <div class="recordForm" id="medicineForm" style="display:none;">
+            <h2>Medicine Record</h2>
+            <label for="MedicineName">Medicine Name:</label><br />
+            <input id="MedicineName" name="MedicineName" type="text" /><br />
+            <label for="Dosage">Dosage:</label><br />
+            <input id="Dosage" name="Dosage" type="text" /><br />
+            <label for="DurationDays">Duration (days):</label><br />
+            <input id="DurationDays" name="DurationDays" type="number" /><br />
+            <label for="DailyTime">Daily Time:</label><br />
+            <select id="DailyTime" name="DailyTime">
+                <option value="before meal">Before Meal</option>
+                <option value="after meal">After Meal</option>
+            </select><br />
+        </div>
+        <div class="recordForm" enctype="multipart/form-data" id="patientForm" style="display:none;">
+            <h2>Patient Record</h2>
+            <label for="Name">Name:</label><br />
+            <input id="Name" name="Name" type="text" /><br />
+            <label for="DOB">Date of Birth:</label><br />
+            <input id="DOB" name="DOB" type="date" /><br />
+            <label for="Gender">Gender:</label><br />
+            <input id="Gender" name="Gender" type="text" /><br />
+            <label for="Age">Age:</label><br />
+            <input id="Age" name="Age" type="number" /><br />
+            <label for="BloodGroup">Blood Group:</label><br />
+            <input id="BloodGroup" name="BloodGroup" type="text" /><br />
+            <label for="Photo">Photo:</label><br />
+            <input id="Photo" name="Photo" type="file" /><br />
+            <label for="Contact">Contact:</label><br />
+            <input id="Contact" name="Contact" type="text" /><br />
+            <label for="EmergencyContact">Emergency Contact:</label><br />
+            <input id="EmergencyContact" name="EmergencyContact" type="text" /><br />
+            <label for="Address">Address:</label><br />
+            <textarea id="Address" name="Address"></textarea><br />
+            <label for="Disease">Disease:</label><br />
+            <input id="DiseaseYes" name="Disease" type="radio" value="yes" />
+            <label for="DiseaseYes">Yes</label>
+            <input checked="" id="DiseaseNo" name="Disease" type="radio" value="no" />
+            <label for="DiseaseNo">No</label><br />
+            <label for="Allergy">Allergy:</label><br />
+            <input id="AllergyYes" name="Allergy" type="radio" value="yes" />
+            <label for="AllergyYes">Yes</label>
+            <input checked="" id="AllergyNo" name="Allergy" type="radio" value="no" />
+            <label for="AllergyNo">No</label><br />
+            <label for="Surgery">Surgery:</label><br />
+            <input id="SurgeryYes" name="Surgery" type="radio" value="yes" />
+            <label for="SurgeryYes">Yes</label>
+            <input checked="" id="SurgeryNo" name="Surgery" type="radio" value="no" />
+            <label for="SurgeryNo">No</label><br />
+            <label for="Pregnancy">Pregnancy:</label><br />
+            <input id="PregnancyYes" name="Pregnancy" type="radio" value="yes" />
+            <label for="PregnancyYes">Yes</label>
+            <input checked="" id="PregnancyNo" name="Pregnancy" type="radio" value="no" />
+            <label for="PregnancyNo">No</label><br />
+        </div>
+        <div class="recordForm" id="pregnancyForm" style="display:none;">
+            <h2>Pregnancy Record</h2>
+            <label for="MotherAge">Mother's Age:</label><br />
+            <input id="MotherAge" name="MotherAge" type="number" /><br />
+            <label for="DeliveryType">Delivery Type:</label><br />
+            <select id="DeliveryType" name="DeliveryType">
+                <option value="normal">Normal</option>
+                <option value="c section">C Section</option>
+                <option value="testube">Testube</option>
+                <option value="not yet delivered">Not Yet Delivered</option>
+            </select><br />
+            <label for="Complication">Complication:</label><br />
+            <input id="Complication" name="Complication" type="text" /><br />
+            <label for="ChildGender">Child Gender:</label><br />
+            <input id="ChildGender" name="ChildGender" type="text" /><br />
+            <label for="ChildDOB">Child DOB:</label><br />
+            <input id="ChildDOB" name="ChildDOB" type="date" /><br />
+            <label for="Trimester">Trimester:</label><br />
+            <input id="Trimester" max="3" min="1" name="Trimester" type="number" /><br />
+        </div>
+        <div class="recordForm" id="surgeryForm" style="display:none;">
+            <h2>Surgery Record</h2>
+            <label for="SurgeryType">Surgery Type:</label><br />
+            <input id="SurgeryType" name="SurgeryType" type="text" /><br />
+            <label for="Period">Period:</label><br />
+            <input id="Period" name="Period" type="date" /><br />
+            <label for="Outcome">Outcome:</label><br />
+            <input id="Outcome" name="Outcome" type="text" /><br />
+        </div>
+        <div class="recordForm" id="vaccinationForm" style="display:none;">
+            <h2>Vaccination Record</h2>
+            <label for="VaccinationName">Vaccination Name:</label><br />
+            <input id="VaccinationName" name="VaccinationName" type="text" /><br />
+            <label for="DateOfVaccination">Date of Vaccination:</label><br />
+            <input id="DateOfVaccination" name="DateOfVaccination" type="date" /><br />
+            <label for="Dosage">Dosage:</label><br />
+            <input id="Dosage" name="Dosage" type="text" /><br />
+        </div>
+        <input type="submit" value="Submit" />
+    </form>
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+    <ul>
+        {% for message in messages %}
+        <li>{{ message }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+    {% endwith %}
+    <footer>
+        <div class="footer-container">
+            <div class="social-media">
+                <p>FOLLOW USIM CLINICAL SYSTEM</p>
+                <a href="#"><img alt="Twitter" src="images/twitter-icon.png" /></a>
+                <a href="#"><img alt="Facebook" src="images/facebook-icon.png" /></a>
+                <a href="#"><img alt="LinkedIn" src="images/linkedin-icon.png" /></a>
+                <a href="#"><img alt="GitHub" src="images/github-icon.png" /></a>
+                <a href="#"><img alt="RSS" src="images/rss-icon.png" /></a>
+            </div>
+            <div class="footer-content">
+                <div>
+                    <p>Connect with USIM Clinical System</p>
+                    <a href="#"><img alt="Email" src="images/email-icon.png" /></a>
+                    <a href="#"><img alt="YouTube" src="images/youtube-icon.png" /></a>
+                </div>
+                <div>
+                    <p>USIM Clinical System</p>
+                    <p>123 Main St, Your City, Your Country</p>
+                </div>
+                <div>
+                    <p>Web Policies</p>
+                    <p>Privacy</p>
+                    <p>Terms of Service</p>
+                </div>
+                <div>
+                    <p>Help</p>
+                    <p>Accessibility</p>
+                    <p>Careers</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

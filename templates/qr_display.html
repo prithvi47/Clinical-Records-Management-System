@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            flex-direction: column;
+            text-align: center;
+        }
+        .qr-container {
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            padding: 20px;
+            text-align: center;
+        }
+        h1 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+        img {
+            margin-bottom: 20px;
+            max-width: 100%;
+        }
+        a {
+            display: block;
+            background-color: #1a73e8;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 16px;
+            margin: 10px auto;
+            width: fit-content;
+        }
+        a:hover {
+            background-color: #0c50c1;
+        }
+    </style>
+</head>
+<body>
+    <div class="qr-container">
+        <h1>QR Code for {{ patient_id }}</h1>
+        <img src="{{ url_for('static', filename='qrcode.png') }}" alt="QR Code">
+        <a href="{{ link }}">http://{{ link }}</a>
+    </div>
+</body>
+</html>
